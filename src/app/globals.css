@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #090912;
+  --surface: #111120;
+  --card: #18182C;
+  --border: #252540;
+  --border-s: #353560;
+  --violet: #7C3AED;
+  --violet-l: #A78BFA;
+  --t1: #F1F5F9;
+  --t2: #94A3B8;
+  --t3: #475569;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+body {
+  background: var(--bg);
+  color: var(--t1);
+  font-family: var(--font-inter, system-ui, sans-serif);
+  min-height: 100dvh;
+}
+
+/* Dice roll animation is handled via Web Animations API in DiceButton.tsx */
+
+/* ── Slide up (drawn card) ── */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.slide-up { animation: slideUp 0.3s cubic-bezier(.4,0,.2,1) forwards; }
+
+/* ── Toast ── */
+@keyframes toastIn {
+  from { opacity: 0; transform: translate(-50%, 8px); }
+  to   { opacity: 1; transform: translate(-50%, 0); }
+}
+@keyframes toastOut {
+  from { opacity: 1; transform: translate(-50%, 0); }
+  to   { opacity: 0; transform: translate(-50%, 8px); }
+}
+.toast-in  { animation: toastIn  0.2s ease forwards; }
+.toast-out { animation: toastOut 0.2s ease forwards; }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-s); border-radius: 4px; }
+
+/* ── Common ── */
+button { font-family: inherit; }
+input  { font-family: inherit; }
