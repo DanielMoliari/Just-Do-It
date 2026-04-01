@@ -1,7 +1,11 @@
 {
   "permissions": {
     "allow": [
-      "Bash(\"z:/Projetos/Just Do:*)"
+      "Bash(\"z:/Projetos/Just Do:*)",
+      "Read(//z/Projetos/**)"
+    ],
+    "additionalDirectories": [
+      "z:\\Projetos\\Just Do It\\src\\app\\icons\\[size]"
     ]
   }
 }
